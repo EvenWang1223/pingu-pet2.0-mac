@@ -2,27 +2,15 @@
 
 macOS 12 或更高版本 · Apple 芯片与 Intel 双架构 · 2.2.1
 
-**当前仅提供未公证的测试版**。此版本使用临时签名，macOS 可能在首次打开时显示「Apple 无法验证 Pingu」。这条提示与「将损坏你的电脑」或「已损坏」不同。遇到后两种提示请停止安装。
+**Mac 2.2.1 暂停分发，请勿安装或强行打开旧 ZIP。** 在 macOS 26 Apple 芯片环境中对仓库实际下载包运行 [分发检查](https://github.com/EvenWang1223/pingu-pet2.0-mac/actions/runs/52767266367/job/163322723051)，Gatekeeper 拒绝了临时签名的应用。公证票据缺失，另有 XProtect 内部错误，原因未确认。这个结果不能据以判定存在恶意软件，也不构成安全许可。应用源码的 [启动测试](https://github.com/EvenWang1223/pingu-pet2.0-mac/actions/runs/52767266367/job/163322722744) 单独通过了。
 
-[下载 Pingu-Mac.zip](https://github.com/EvenWang1223/pingu-pet2.0-mac/raw/refs/heads/main/Pingu-Mac.zip) · [SHA-256](SHA256SUMS) · [Windows 版](https://github.com/EvenWang1223/pingu-pet2.0)
+看到「Apple 无法验证」时点「完成」退出，保持系统保护开启。等待正式签名、公证和分发检查通过的版本。详见 [Apple 安全说明](https://support.apple.com/zh-cn/102445)。
 
-![学习、工作、健身与跟随的动画素材示意](Preview.gif)
+[Windows 版](https://github.com/EvenWang1223/pingu-pet2.0)
 
-## 安装和使用
+![动作演示](Preview.gif)
 
-1. 下载 Pingu-Mac.zip，双击解压，将 Pingu.app 拖进「应用程序」，然后打开。
-2. 菜单栏里出现 🐧 即启动成功。Pingu 不占用程序坞，也不自动开机启动。右键点它、按住 Control 点它，或点菜单栏的 🐧 都可以打开菜单。
-3. 用 Quit Pingu 退出。若需卸载，退出后将应用移到废纸篓即可。
-
-### 首次打开时出现「Apple 无法验证」
-
-请先核实来源和完整性。下载到默认目录后，在终端执行以下命令，比较结果与本仓库的 [SHA256SUMS](SHA256SUMS)。文件名不同请相应调整。校验值只用来核对文件，不能代替安全审查。
-
-```sh
-shasum -a 256 ~/Downloads/Pingu-Mac.zip
-```
-
-只有确认来源可信、文件未被篡改且接受未公证应用风险时，再按 [Apple 官方说明](https://support.apple.com/zh-cn/102445) 操作。点「完成」保留应用，在尝试打开后的一小时内，前往「系统设置 → 隐私与安全性」，向下找到 Pingu 对应的「仍要打开」，再确认「打开」。若按钮未出现，重新尝试打开一次。受管理设备请联系管理员。不要关闭系统安全保护。
+## 功能说明
 
 | 操作 | 效果 |
 | --- | --- |
