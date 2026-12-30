@@ -7,13 +7,18 @@ on:
 permissions:
   contents: read
 jobs:
+  distribution:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the download independently of compilation
+        run: bash verify-download.sh
   build:
     runs-on: macos-15
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
-      - name: Assess the actual downloadable archive
-        run: bash verify-download.sh
       - name: Validate release script and require credentials
         run: |
           bash -n release.sh
