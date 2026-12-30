@@ -20,7 +20,8 @@ for arch in arm64 x86_64; do
   swiftc -swift-version 5 -O -target "$arch-apple-macosx12.0" -framework AppKit -framework AVFoundation State.swift main.swift -o "build/Pingu-$arch"
 done
 lipo -create build/Pingu-arm64 build/Pingu-x86_64 -output "$bin/Pingu"
-lipo -verify_arch arm64 x86_64 "$bin/Pingu"
+lipo -archs "$bin/Pingu"
+lipo "$bin/Pingu" -verify_arch arm64 x86_64
 codesign --force --sign - "$app"
 codesign --verify --deep --strict --verbose=2 "$app"
 ditto -c -k --keepParent "$app" build/Pingu-Mac.zip
