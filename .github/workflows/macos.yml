@@ -4,15 +4,14 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: swiftc --version
-      - if: hashFiles('build.sh') != ''
-        run: bash build.sh
-      - if: hashFiles('build/Pingu-Mac.zip') != ''
-        uses: actions/upload-artifact@v4
+      - run: bash build.sh
+      - run: build/Pingu.app/Contents/MacOS/Pingu --smoke-test
+      - uses: actions/upload-artifact@v6
         with:
           name: Pingu-macOS
           path: build/Pingu-Mac.zip

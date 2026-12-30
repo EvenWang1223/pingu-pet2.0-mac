@@ -85,9 +85,27 @@ final class Desktop: NSObject, NSApplicationDelegate, NSMenuDelegate {
         panel.contentView = canvas; canvas.pet = self
         status = NSStatusBar.system.statusItem(withLength:NSStatusItem.variableLength)
         status.button?.title = "🐧"; status.button?.toolTip = "Pingu Desktop"
-        let menu = NSMenu(); menu.delegate = self; status.menu = menu
+        let menu = NSMenu(); menu.delegate = self; menuNeedsUpdate(menu); status.menu = menu
         recenter(); panel.orderFrontRegardless()
         state.touch(seconds()); tick()
+        if CommandLine.arguments.contains("--smoke-test") {
+            let menu = NSMenu()
+            menuNeedsUpdate(menu)
+            precondition(menu.items.count >= 10 && panel.isVisible)
+            precondition(images["idle"] != nil && masks.count == 120)
+            for m in Mode.allCases {
+                state.choose(m,seconds()); tick(); canvas.display()
+                precondition(images[body] != nil)
+            }
+            state.choose(nil,seconds())
+            for kind in [Rest.doze,.bed] {
+                state.sleep(kind,seconds()); tick(); canvas.display()
+                precondition(images[body] != nil)
+            }
+            wake()
+            print("PASS: AppKit panel, menu, four modes, sleep and wake")
+            NSApp.terminate(nil);return
+        }
         let t = Timer(timeInterval:0.04,repeats:true) { [weak self] _ in self?.tick() }
         timer = t; RunLoop.main.add(t,forMode:.common)
     }
@@ -137,7 +155,7 @@ final class Desktop: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuDidClose(_ menu:NSMenu) { inMenu = false; state.touch(seconds()) }
     func showMenu(_ event:NSEvent) {
         if state.ringing {wake();return}
-        let m = NSMenu(); m.delegate = self
+        let m = NSMenu(); m.delegate = self; menuNeedsUpdate(m)
         NSMenu.popUpContextMenu(m,with:event,for:canvas)
     }
     @objc func selectItem(_ item:NSMenuItem) {
