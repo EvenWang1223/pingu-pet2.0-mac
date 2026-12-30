@@ -1,16 +1,23 @@
 name: macOS
-on: [push, workflow_dispatch]
+on:
+  workflow_dispatch:
+  push:
+    paths-ignore:
+      - 'README.md'
+      - 'Pingu-Mac.zip'
+      - 'SHA256SUMS'
 permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
       - run: swiftc --version
       - run: bash build.sh
       - run: build/Pingu.app/Contents/MacOS/Pingu --smoke-test
+      - run: cd build && shasum -a 256 -c SHA256SUMS
       - uses: actions/upload-artifact@v6
         with:
           name: Pingu-macOS
