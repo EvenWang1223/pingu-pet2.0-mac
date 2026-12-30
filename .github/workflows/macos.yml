@@ -4,8 +4,6 @@ on:
   push:
     paths-ignore:
       - 'README.md'
-      - 'Pingu-Mac.zip'
-      - 'SHA256SUMS'
 permissions:
   contents: read
 jobs:
@@ -14,6 +12,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
+      - name: Assess the actual downloadable archive
+        run: bash verify-download.sh
       - run: swiftc --version
       - run: bash build.sh
       - run: build/Pingu.app/Contents/MacOS/Pingu --smoke-test
