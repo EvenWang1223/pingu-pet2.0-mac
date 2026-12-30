@@ -1,0 +1,19 @@
+name: macOS
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: swiftc --version
+      - if: hashFiles('build.sh') != ''
+        run: bash build.sh
+      - if: hashFiles('build/Pingu-Mac.zip') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pingu-macOS
+          path: build/Pingu-Mac.zip
+          if-no-files-found: error
